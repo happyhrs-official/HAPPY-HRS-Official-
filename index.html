@@ -132,25 +132,31 @@ header{height:70px;padding:0 5%}.logo{font-size:21px}nav{display:none}
 <div class="product-layout">
 <div>
 <div class="gallery-main">
-<span class="image-label">HAPPY HRS® / 001</span>
-<img id="main-image" src="IMG_3563.jpeg" alt="HAPPY HRS black oversized T-shirt front">
+<span class="image-label">DROP 001 / GALAXY HOODIE</span>
+<img id="main-image" src="hoodie-front-exact.jpg" alt="Black oversized hoodie with silver star artwork on front">
 </div>
 <div class="thumbnails">
-<button class="thumb active" onclick="changeImage('IMG_3563.jpeg',this)"><img src="IMG_3563.jpeg" alt="Front view"></button>
-<button class="thumb" onclick="changeImage('IMG_3561.jpeg',this)"><img src="IMG_3561.jpeg" alt="Back view"></button>
+<button class="thumb active" onclick="changeImage('hoodie-front-exact.jpg',this)">
+<img src="hoodie-front-exact.jpg" alt="Hoodie front view">
+</button>
+<button class="thumb" onclick="changeImage('hoodie-back-exact.jpg',this)">
+<img src="hoodie-back-exact.jpg" alt="Hoodie back view">
+</button>
 </div>
 </div>
 
 <div class="product-details">
 <p class="eyebrow">HAPPY HRS / DROP 001</p>
-<h3>THE SIGNATURE<br>OVERSIZED TEE.</h3>
+<h3>THE GALAXY<br>HOODIE.</h3>
 <p class="product-price">65 TND</p>
-<p class="product-desc">Designed for everyday expression. A relaxed oversized silhouette, clean details and a statement made to stand out.</p>
+<p class="product-desc">A black oversized hoodie featuring striking silver galaxy artwork, a minimal star on the chest and matching sleeve graphics. Made to stand out without saying a word.</p>
 <div class="detail-line"><span>FIT</span><span>OVERSIZED / UNISEX</span></div>
-<div class="detail-line"><span>FABRIC</span><span>HEAVY COTTON</span></div>
+<div class="detail-line"><span>COLOR</span><span>BLACK</span></div>
 <div class="detail-line"><span>COLLECTION</span><span>DROP 001</span></div>
 <p class="selector-title">SELECT COLOR</p>
-<div class="color-options"><button class="color-choice active" onclick="selectColor('BLACK',this)">BLACK</button></div>
+<div class="color-options">
+<button class="color-choice active" onclick="selectColor('BLACK',this)">BLACK</button>
+</div>
 <p class="selector-title">SELECT SIZE</p>
 <div class="size-options">
 <button class="size-choice" onclick="selectSize('S',this)">S</button>
@@ -233,13 +239,22 @@ const PRICE = 65;
 const SUPABASE_URL = "https://kapsvkkmnusmatnrugqk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dXPZ02PwunIA2R6QTENpKg_UxJzqq4d";
 
+const PRODUCT_NAME = "THE GALAXY HOODIE";
+
 let selectedSize = "";
 let selectedColor = "BLACK";
 let cart = [];
 
 try {
   const savedCart = JSON.parse(localStorage.getItem("happyhrs-cart") || "[]");
-  cart = Array.isArray(savedCart) ? savedCart : [];
+  cart = Array.isArray(savedCart)
+    ? savedCart.map(item => ({
+        name: PRODUCT_NAME,
+        color: "BLACK",
+        size: item.size,
+        price: PRICE
+      })).filter(item => ["S","M","L","XL","XXL"].includes(String(item.size).toUpperCase()))
+    : [];
 } catch (error) {
   cart = [];
 }
@@ -269,7 +284,7 @@ function addToCart() {
   }
 
   cart.push({
-    name: "THE SIGNATURE OVERSIZED TEE",
+    name: PRODUCT_NAME,
     color: selectedColor,
     size: selectedSize,
     price: PRICE
@@ -294,7 +309,7 @@ function renderCart() {
     container.innerHTML = cart.map((item, index) => `
       <div class="cart-item">
         <div>
-          <strong>THE SIGNATURE OVERSIZED TEE</strong><br>
+          <strong>${PRODUCT_NAME}</strong><br>
           ${item.color} / SIZE ${item.size}<br>
           ${PRICE} TND
         </div>
@@ -410,6 +425,7 @@ async function submitOrder(event) {
   }
 }
 
+saveCart();
 renderCart();
 </script>
 </body>
